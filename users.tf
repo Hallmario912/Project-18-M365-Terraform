@@ -64,8 +64,18 @@ variable "users" {
   }
 }
 
+variable "provision_users" {
+  description = "Set true to create these users; false removes them on apply."
+  type        = bool
+  default     = false
+}
+
+locals {
+  managed_users = var.provision_users ? var.users : {}
+}
+
 resource "random_password" "initial" {
-  for_each = var.users
+  for_each = local.managed_users
 
   length           = 24
   min_lower        = 1
@@ -76,7 +86,7 @@ resource "random_password" "initial" {
 }
 
 resource "azuread_user" "user" {
-  for_each = var.users
+  for_each = local.managed_users
 
   user_principal_name   = "${each.key}@${var.tenant_domain}"
   display_name          = each.value.display_name

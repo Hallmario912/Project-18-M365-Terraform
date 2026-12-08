@@ -56,8 +56,8 @@ tenant, and review the plan before applying:
 
 ```powershell
 terraform init
-terraform plan -var="tenant_domain=<verified-domain>"
-terraform apply -var="tenant_domain=<verified-domain>"
+terraform plan -var="tenant_domain=<verified-domain>" -var="provision_users=true"
+terraform apply -var="tenant_domain=<verified-domain>" -var="provision_users=true"
 ```
 
 After applying, retrieve the passwords locally with
@@ -70,3 +70,18 @@ that has already been committed.
 If these accounts already exist in the tenant, do not apply with a fresh state:
 import the existing users into the Terraform state first, or Terraform will
 attempt to create duplicate accounts.
+
+## Deprovision the multi-user accounts
+
+Use the same Terraform state that provisioned the users. Setting
+`provision_users` to `false` and applying removes the users and generated
+password resources managed by `users.tf`, while leaving the lab groups and
+the separate `azuread_user.jordan` resource intact:
+
+```powershell
+terraform plan -var="tenant_domain=<verified-domain>" -var="provision_users=false"
+terraform apply -var="tenant_domain=<verified-domain>" -var="provision_users=false"
+```
+
+Review the plan to confirm it targets only the multi-user accounts. Do not
+re-enable `provision_users` unless you intend to create those accounts again.
