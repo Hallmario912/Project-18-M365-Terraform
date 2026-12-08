@@ -22,3 +22,23 @@ The workflow checks formatting, initializes Terraform without configuring a back
 ## Evidence
 
 [Successful GitHub Actions run](https://github.com/Hallmario912/Project-18-M365-Terraform/actions/runs/47946412126) · [Lab screenshots](./screenshots/)
+
+### Screenshot 1
+
+![Project 18 lab evidence 1](./screenshots/image%2820261207-224411%29.webp)
+
+### Screenshot 2
+
+![Project 18 lab evidence 2](./screenshots/image%2820261207-225653%29.webp)
+
+### Screenshot 3
+
+![Project 18 lab evidence 3](./screenshots/image%2820261207-231317%29.webp)
+
+### Screenshot 4
+
+![Project 18 lab evidence 4](./screenshots/image%2820261207-231557%29.png)
+
+### Screenshot 5
+
+![Project 18 lab evidence 5](./screenshots/image%2820261207-234829%29.webp)
