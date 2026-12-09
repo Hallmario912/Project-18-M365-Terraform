@@ -42,3 +42,46 @@ The workflow checks formatting, initializes Terraform without configuring a back
 ### Screenshot 5
 
 ![Project 18 lab evidence 5](./screenshots/image%2820261207-234829%29.webp)
+
+## Multi-user provisioning
+
+`users.tf` provisions the users in its `users` map in the tenant domain supplied
+through the existing `tenant_domain` variable. It generates a unique 24-character
+initial password for each account and requires a password change at first
+sign-in. It does not assign Microsoft 365 licenses or create mailboxes.
+
+Add users by editing the `users` map in `users.tf`. Removing an entry causes
+Terraform to delete that managed account. Use a verified domain from your
+tenant, and review the plan before applying:
+
+```powershell
+terraform init
+terraform plan -var="tenant_domain=<verified-domain>" -var="provision_users=true"
+terraform apply -var="tenant_domain=<verified-domain>" -var="provision_users=true"
+```
+
+After applying, retrieve the passwords locally with
+`terraform output -json initial_passwords` and distribute them through a secure
+channel. Passwords are stored in Terraform state. Never commit state files,
+plans, or variable files; use an encrypted, access-controlled state backend.
+The repository ignores these files, but `.gitignore` does not protect state
+that has already been committed.
+
+If these accounts already exist in the tenant, do not apply with a fresh state:
+import the existing users into the Terraform state first, or Terraform will
+attempt to create duplicate accounts.
+
+## Deprovision the multi-user accounts
+
+Use the same Terraform state that provisioned the users. Setting
+`provision_users` to `false` and applying removes the users and generated
+password resources managed by `users.tf`, while leaving the lab groups and
+the separate `azuread_user.jordan` resource intact:
+
+```powershell
+terraform plan -var="tenant_domain=<verified-domain>" -var="provision_users=false"
+terraform apply -var="tenant_domain=<verified-domain>" -var="provision_users=false"
+```
+
+Review the plan to confirm it targets only the multi-user accounts. Do not
+re-enable `provision_users` unless you intend to create those accounts again.
